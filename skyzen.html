@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKYZEN STORE</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #0f172a;
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: #1e293b;
+    padding: 20px;
+    text-align: center;
+}
+
+/* CONTAINER */
+.container {
+    padding: 15px;
+}
+
+/* LOGIN */
+.login-box {
+    max-width: 350px;
+    margin: 30px auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+/* PASSWORD */
+.password-box {
+    position: relative;
+}
+.password-box span {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* ROBOT */
+.robot-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #0f172a;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #38bdf8;
+    color: black;
+    border-radius: 5px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* GRID BIAR RESPONSIVE */
+.grid {
+    display: grid;
+    gap: 15px;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (min-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>SKYZEN STORE</h1>
+    <p id="statusText">Login Dulu 🔐</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <div class="password-box">
+        <input type="password" id="password" placeholder="Password (min 8 karakter)">
+        <span id="eyeIcon" onclick="togglePassword()">👁️</span>
+    </div>
+
+    <div class="robot-box">
+        <input type="checkbox" id="robotCheck">
+        <label>Saya bukan robot</label>
+    </div>
+
+    <button class="btn" onclick="login()">Masuk</button>
+</div>
+
+<!-- STORE -->
+<div id="store" style="display:none;">
+    <h2 id="userText"></h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>💻 Jasa Koding</h2>
+            <p>
+            ✔️ Pembuatan website (HTML, CSS, JS)<br>
+            ✔️ Web store, landing page, login system<br>
+            ✔️ Script Minecraft / bot sederhana<br>
+            ✔️ Request sesuai kebutuhan<br>
+            ⚡ Fast respon & revisi ringan
+            </p>
+            <a href="https://wa.me/6285810646024?text=Order%20Jasa%20Koding" class="btn">Order</a>
+        </div>
+
+        <div class="card">
+            <h2>🔥 Gendong Rank ML</h2>
+            <p>
+            ✔️ Main bareng push rank<br>
+            ✔️ Dari Warrior sampai Mythic<br>
+            ✔️ Santai tapi fokus win<br>
+            ✔️ No toxic, aman & nyaman
+            </p>
+            <a href="https://wa.me/6285810646024?text=Order%20Gendong%20ML" class="btn">Order</a>
+        </div>
+
+        <div class="card">
+            <h2>🏆 Joki Rank ML</h2>
+            <p>
+            ✔️ Warrior sampai Mythic Honor<br>
+            ✔️ Bisa request target rank/star<br>
+            ✔️ Dikerjakan player berpengalaman<br>
+            🔐 Garansi akun aman & cepat
+            </p>
+            <a href="https://wa.me/6285810646024?text=Order%20Joki%20ML" class="btn">Order</a>
+        </div>
+
+        <div class="card">
+            <h2>🛠️ Edit HTML</h2>
+            <p>
+            ✔️ Edit tampilan web<br>
+            ✔️ Perbaikan UI & layout<br>
+            ✔️ Tambah fitur sederhana<br>
+            ⚡ Cepat & rapi
+            </p>
+            <a href="https://wa.me/6285810646024?text=Order%20Edit%20HTML" class="btn">Order</a>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ Fix Bug</h2>
+            <p>
+            ✔️ Perbaiki error coding<br>
+            ✔️ HTML, CSS, JavaScript<br>
+            ✔️ Bug tidak jalan / rusak<br>
+            ⚡ Solusi cepat
+            </p>
+            <a href="https://wa.me/6285810646024?text=Order%20Fix%20Bug" class="btn">Order</a>
+        </div>
+
+        <div class="card">
+            <h2>🎨 Bahan Editor ML</h2>
+            <p>
+            ✔️ Clip hero ML HD<br>
+            ✔️ Sound effect & overlay<br>
+            ✔️ Background edit montage<br>
+            ✔️ Cocok TikTok & YouTube
+            </p>
+            <a href="https://wa.me/6285810646024?text=Order%20Bahan%20Editor%20ML" class="btn">Order</a>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+<script>
+function togglePassword() {
+    let pass = document.getElementById("password");
+    let eye = document.getElementById("eyeIcon");
+
+    if (pass.type === "password") {
+        pass.type = "text";
+        eye.innerText = "🙈";
+    } else {
+        pass.type = "password";
+        eye.innerText = "👁️";
+    }
+}
+
+function login() {
+    let user = document.getElementById("username").value.trim();
+    let pass = document.getElementById("password").value.trim();
+    let robot = document.getElementById("robotCheck");
+
+    if(user === "" || pass === "") {
+        alert("Isi username & password!");
+        return;
+    }
+
+    if(pass.length < 8) {
+        alert("Password minimal 8 karakter!");
+        return;
+    }
+
+    if(!robot.checked) {
+        alert("Centang 'Saya bukan robot'!");
+        return;
+    }
+
+    localStorage.setItem("user", user);
+    showStore(user);
+}
+
+window.onload = function() {
+    let user = localStorage.getItem("user");
+    if(user) showStore(user);
+}
+
+function showStore(user) {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("store").style.display = "block";
+
+    document.getElementById("userText").innerText = "Halo, " + user;
+    document.getElementById("statusText").innerText = "Anda sudah login, terima kasih 🙏";
+}
+
+function logout() {
+    localStorage.removeItem("user");
+
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("store").style.display = "none";
+
+    document.getElementById("statusText").innerText = "Login Dulu 🔐";
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("robotCheck").checked = false;
+}
+</script>
+
+</body>
+</html>
